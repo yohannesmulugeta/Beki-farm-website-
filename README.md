@@ -1,0 +1,36 @@
+# Beki Farm website preview
+
+Static corporate website, deployed from `main` to GitHub Pages by `.github/workflows/pages.yml`. There is no production build step. All existing internal pages and six supplied illustrations are retained. Preliminary review notices and `noindex,nofollow` remain in place.
+
+## Cinematic homepage
+
+`assets/cinematic.js` uses native scroll events, `requestAnimationFrame`, and paused H.264 video seeking. It never calls `play()`. A single seek finishes before another is requested. Animation work stops when settled, outside the section, or in a hidden tab.
+
+The hero occupies 400svh on desktop, 320svh on tablets, and 270svh on phones. Its viewport pins below the existing navigation, then releases into the original homepage content. The four scenes cover 0–25%, 25–50%, 50–75%, and 75–100% of the scroll range. The narrow-screen crop follows the farmer, then the close-up hen.
+
+Visitors can skip the introduction or jump between scenes using the four keyboard-accessible markers. Static presentation keeps the headline, story summary, product and grower links available with JavaScript disabled, reduced motion, data saving, very slow connections, short landscape screens, media errors, slow loading, or unsupported seeking.
+
+## Media
+
+| Asset | Dimensions | Size |
+|---|---|---:|
+| Supplied Google Flow source | 1920 × 1080 | 12,491,480 bytes |
+| `assets/videos/farm-cinematic.mp4` | 1600 × 900 | 7,787,569 bytes |
+| `assets/videos/farm-cinematic-mobile.mp4` | 960 × 540 | 3,355,045 bytes |
+| `assets/images/cinematic-poster.webp` | 1600 × 900 | 130,326 bytes |
+
+The 190 video frames are retained at 24fps. Both MP4 variants use H.264, YUV420P, no B-frames, a keyframe every six frames (0.25 seconds), no audio, and `moov` before `mdat` for fast start. Each visitor loads only one video variant; static modes do not request either video.
+
+The film, poster, and six original images are AI-generated illustrations. They do not depict verified Beki Farm facilities, products, employees, or events. See `photo-credits.html` for the public disclosure.
+
+## Validation
+
+Run `python tests/check_cinematic.py` with Python Playwright and its Chromium browser installed. The script serves the site below the GitHub Pages subdirectory and supports byte-range media requests.
+
+The suite checks six viewport widths (375, 390, 768, 1024, 1440, 1920), five forward positions and four reverse positions per width, stopping at rest, no autoplay, scene timing, progress, primary navigation, skip focus, responsive menus, five static fallback cases, and all seven HTML pages at each width. Results and PNG screenshots go into ignored `test-results/`.
+
+The local Chromium suite passed 54 forward/reverse checks and 42 page/viewport regression checks. At rest it observed no continuing video progress and no ongoing animation loop. Local layout-shift observations were zero at 375, 390, and 1440 pixels. These local timing observations are not a simulated slow-network performance score.
+
+An optional WebKit check reports whether its compatible browser is installed. The available WebKit binary and installed driver use different protocol versions, so Safari-engine and physical iPhone/Android testing could not be completed in this environment. Do not treat Chromium mobile emulation as physical device certification.
+
+See [desktop and mobile storyboard screenshots](docs/cinematic-review.jpg). The existing deployment workflow copies the complete `assets/` directory, including both videos and their supporting CSS, JavaScript, and poster.

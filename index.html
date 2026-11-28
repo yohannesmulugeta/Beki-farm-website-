@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Beki Farm | Farm to Table — Website Preview</title>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/cinematic.css">
+<link rel="icon" href="data:,">
+<noscript><style>.menu{display:none}header{position:relative}header nav{flex-wrap:wrap}.links{display:flex;position:static;width:100%;flex-flow:row wrap;padding:12px 0;gap:18px;background:#fff;border:0}.links .btn{padding:6px 12px}</style></noscript>
 </head>
 <body>
 <div class="notice">Website concept • preliminary content for client review</div>
@@ -16,19 +19,69 @@
 </nav>
 </header><a class="skip" href="#home">Skip to content</a>
 <main id="home">
-<section class="hero">
-<div class="hero-copy"><span class="eyebrow">Ethiopian poultry & agribusiness</span>
-<h1>Growing opportunities.<br><em>Nourishing communities.</em></h1>
-<p>Connecting poultry farmers with knowledge, resources and market opportunities — from farm to table.</p><a class="btn" href="growers.html">Become a grower</a><a class="btn secondary" href="products.html">Explore products</a>
-</div>
-<figure class="hero-photo"><img src="assets/images/hero.webp" alt="AI illustration of free-ranging chickens, poultry houses and Ethiopian highland scenery" width="1600" height="900" fetchpriority="high" loading="eager" decoding="async"><figcaption>AI-generated illustration</figcaption>
-</figure>
+<section class="cinematic" id="cinematic" aria-label="An illustrative journey from farm to table" data-mode="static">
+  <div class="cinematic-viewport">
+    <div class="cinematic-media" aria-hidden="true">
+      <img src="assets/images/cinematic-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <video id="cinematic-video" muted playsinline preload="none" poster="assets/images/cinematic-poster.webp" data-src="assets/videos/farm-cinematic.mp4" data-mobile-src="assets/videos/farm-cinematic-mobile.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+    </div>
+    <div class="cinematic-shade" aria-hidden="true"></div>
+    <a class="cinematic-skip" href="#about">Skip animation</a>
+    <div class="cinematic-copy">
+      <div class="cinematic-intro">
+        <span class="eyebrow">Ethiopian poultry &amp; agribusiness</span>
+        <h1>Growing<br>Opportunities.</h1>
+        <p>Building a stronger poultry value chain in Ethiopia.</p>
+      </div>
+      <p class="cinematic-sr">Rooted in nature: connecting poultry production with farming communities. Empowering farmers: creating opportunities through knowledge, resources and market access. From farm to table: growing opportunities, nourishing communities.</p>
+      <div class="cinematic-scenes" aria-hidden="true">
+        <div class="cinematic-scene is-active">
+          <span class="eyebrow">Ethiopian poultry &amp; agribusiness</span>
+          <p class="cinematic-title">Growing<br>Opportunities.</p>
+          <p>Building a stronger poultry value chain in Ethiopia.</p>
+        </div>
+        <div class="cinematic-scene">
+          <span class="eyebrow">Connected to the land</span>
+          <p class="cinematic-title">Rooted<br>in Nature.</p>
+          <p>Connecting poultry production with farming communities.</p>
+        </div>
+        <div class="cinematic-scene">
+          <span class="eyebrow">People at the heart</span>
+          <p class="cinematic-title">Empowering<br>Farmers.</p>
+          <p>Creating opportunities through knowledge, resources and market access.</p>
+        </div>
+        <div class="cinematic-scene">
+          <span class="eyebrow">Beki Farm</span>
+          <p class="cinematic-title">From Farm<br>to Table.</p>
+          <p>Growing opportunities. Nourishing communities.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cinematic-actions is-visible">
+      <a class="btn" href="products.html">Explore Our Products</a>
+      <a class="btn secondary" href="growers.html">Become a Grower</a>
+    </div>
+    <div class="cinematic-footer">
+      <div class="cinematic-scroll-cue">Scroll to explore <span class="cinematic-arrow" aria-hidden="true"></span></div>
+      <div class="cinematic-timeline">
+        <progress value="0" max="100" aria-label="Film scroll progress"></progress>
+        <div class="cinematic-markers" role="group" aria-label="Choose a scene">
+          <button type="button" class="cinematic-marker" aria-label="Scene 1: Growing Opportunities" aria-controls="cinematic-video" aria-current="step"></button>
+          <button type="button" class="cinematic-marker" aria-label="Scene 2: Rooted in Nature" aria-controls="cinematic-video"></button>
+          <button type="button" class="cinematic-marker" aria-label="Scene 3: Empowering Farmers" aria-controls="cinematic-video"></button>
+          <button type="button" class="cinematic-marker" aria-label="Scene 4: From Farm to Table" aria-controls="cinematic-video"></button>
+        </div>
+      </div>
+    </div>
+    <p class="cinematic-credit">AI-generated illustrative film · <a href="photo-credits.html">Media credits</a></p>
+    <div class="cinematic-exit" aria-hidden="true"></div>
+  </div>
 </section>
 <div class="featureband">
 <div class="wrap"><span>Farmer development</span><span>Poultry value chain</span><span>Food security</span>
 </div>
 </div>
-<section class="editorial-intro wrap" id="about">
+<section class="editorial-intro wrap" id="about" tabindex="-1">
 <div class="section-index">Our story</div>
 <div>
 <h2>Good food begins with<br>stronger farming communities.</h2>
@@ -106,6 +159,7 @@
 <div class="wrap split">
 <div><span class="eyebrow">Our journey</span>
 <h2>Building a stronger poultry sector.</h2>
+<figure class="story-photo"><img src="assets/images/hero.webp" alt="AI illustration of a poultry farm in an Ethiopian highland landscape" width="1600" height="900" loading="lazy" decoding="async"><figcaption>AI-generated illustration</figcaption></figure>
 </div>
 <div>
 <p>Led by founder Brukt Kebede, Beki Farm brings an entrepreneurial approach to farmer development and poultry supply.</p><a href="about.html" class="btn">Discover our story</a>
@@ -143,5 +197,6 @@ n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){closeMenu();b.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMenu()});
 </script>
+<script src="assets/cinematic.js" defer></script>
 <script src="assets/motion.js" defer></script>
 </body></html>
