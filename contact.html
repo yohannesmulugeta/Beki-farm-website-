@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Connect with Beki Farm about poultry products, grower opportunities and institutional partnerships."><title>Contact Beki Farm | Beki Farm</title><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="notice">Website concept • preliminary content for client review</div><header><nav aria-label="Main navigation"><a class="brand" href="index.html">BEKI FARM<small>FARM TO TABLE</small></a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="about.html">About</a><a href="products.html">Products</a><a href="growers.html">Growers</a><a href="impact.html">Impact</a><a aria-current="page" href="contact.html" class="btn">Contact us</a></div></nav></header><main id="main"><section class="pagehero"><div><span class="eyebrow">Get in touch</span><h1>Let's grow together.</h1><p>Connect with Beki Farm about poultry products, grower opportunities and institutional partnerships.</p></div></section><section class="wrap split"><div><h2>What can we help with?</h2><div class="faq"><details><summary>Product inquiries</summary><p>Ask about availability, packaging and business supply arrangements.</p></details><details><summary>Grower inquiries</summary><p>Ask about enrollment and the requirements for joining the program.</p></details><details><summary>Partnerships</summary><p>Discuss opportunities for collaboration in poultry and farmer development.</p></details></div></div><article class="card"><h3>Company contact</h3><p>Use the company's public LinkedIn profile to connect.</p><a class="btn" href="https://www.linkedin.com/company/beki-farm-plc" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a><p style="margin-top:24px">The following telephone number appears in public company announcements; confirm current availability before visiting or ordering. Official email and office location remain to be confirmed.</p><div class="contact-actions"><a href="tel:+251913344830">Call +251 913 344 830</a></div></article></section></main><footer class="footer"><div class="footgrid"><div><strong>BEKI FARM</strong><p>Farm to Table</p></div><div><a href="about.html">Our story</a><br><a href="products.html">Products</a><br><a href="growers.html">Grower program</a></div><div><a href="impact.html">Our impact</a><br><a href="contact.html">Contact</a></div></div><p>Website concept for client review • Official brand assets pending.</p></footer><script>const b=document.querySelector('.menu'),n=document.querySelector('.links');b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));</script></body></html>
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Connect with Beki Farm about poultry products, grower opportunities and institutional partnerships.">
+<title>Contact Beki Farm | Beki Farm</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="notice">Website concept • preliminary content for client review</div>
+<header>
+<nav aria-label="Main navigation"><a class="brand" href="index.html">BEKI FARM<small>FARM TO TABLE</small></a><button type="button" class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="about.html">About</a><a href="products.html">Products</a><a href="growers.html">Growers</a><a href="impact.html">Impact</a><a aria-current="page" href="contact.html" class="btn">Contact us</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section class="pagehero">
+<div><span class="eyebrow">Get in touch</span>
+<h1>Let's grow together.</h1>
+<p>Connect with Beki Farm about poultry products, grower opportunities and institutional partnerships.</p>
+</div>
+</section>
+<section class="wrap split">
+<div>
+<h2>What can we help with?</h2>
+<div class="faq"><details><summary>Product inquiries</summary>
+<p>Ask about availability, packaging and business supply arrangements.</p></details><details><summary>Grower inquiries</summary>
+<p>Ask about enrollment and the requirements for joining the program.</p></details><details><summary>Partnerships</summary>
+<p>Discuss opportunities for collaboration in poultry and farmer development.</p></details>
+</div>
+</div>
+<article class="card">
+<h3>Company contact</h3>
+<p>Use the company's public LinkedIn profile to connect.</p><a class="btn" href="https://www.linkedin.com/company/beki-farm-plc" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a>
+<p style="margin-top:24px">The following telephone number appears in public company announcements; confirm current availability before visiting or ordering. Official email and office location remain to be confirmed.</p>
+<div class="contact-actions"><a href="tel:+251913344830">Call +251 913 344 830</a>
+</div>
+</article>
+</section>
+</main>
+<footer class="footer">
+<div class="footgrid">
+<div><strong>BEKI FARM</strong>
+<p>Farm to Table</p>
+</div>
+<div><a href="about.html">Our story</a><br><a href="products.html">Products</a><br><a href="growers.html">Grower program</a>
+</div>
+<div><a href="impact.html">Our impact</a><br><a href="contact.html">Contact</a>
+</div>
+</div>
+<p>Website concept for client review • Official brand assets pending. <a href="photo-credits.html">Image credits</a></p>
+</footer>
+<script>
+const b=document.querySelector('.menu'),n=document.querySelector('.links');
+function closeMenu(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){closeMenu();b.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMenu()});
+</script>
+</body></html>
