@@ -8,6 +8,7 @@
   const scenes = [...section.querySelectorAll('.cinematic-scene')];
   const markers = [...section.querySelectorAll('.cinematic-marker')];
   const progress = section.querySelector('progress');
+  const sceneNumber = section.querySelector('[data-scene-number]');
   const actions = section.querySelector('.cinematic-actions');
   const header = document.querySelector('header');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,15 +26,22 @@
     start = section.getBoundingClientRect().top + scrollY - headerHeight;
     range = Math.max(1, section.offsetHeight - viewport.offsetHeight);
     target = clamp((scrollY - start) / range);
-    progress.value = target * 100;
+    updateProgress();
     if (enabled && !ready) showScene(Math.min(3, Math.floor(target * 4 + .003)));
     queue();
+  }
+
+  function updateProgress() {
+    progress.value = target * 100;
+    section.classList.toggle('has-progress', target > .02);
   }
 
   function showScene(index) {
     if (index === activeScene) return;
     activeScene = index;
     section.dataset.scene = String(index + 1);
+    sceneNumber.textContent = String(index + 1).padStart(2, '0');
+    progress.setAttribute('aria-valuetext', markers[index].getAttribute('aria-label').replace('Scene ' + (index + 1) + ':', 'Scene ' + (index + 1) + ' of 4:'));
     scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === index));
     markers.forEach((marker, i) => {
       if (i === index) marker.setAttribute('aria-current', 'step');
@@ -82,7 +90,7 @@
     position += (target - position) * (1 - Math.exp(-dt / 75));
     if (Math.abs(target - position) < .0008) position = target;
     const wantedTime = position * endTime;
-    progress.value = target * 100;
+    updateProgress();
     section.style.setProperty('--cinematic-progress', String(target));
     section.style.setProperty('--cinematic-exit', String(clamp((position - .93) / .07)));
     // Follow the farmer on the right, then the close-up hen on the left on narrow screens.
@@ -162,7 +170,7 @@
   addEventListener('scroll', () => {
     if (!enabled) return;
     target = clamp((scrollY - start) / range);
-    progress.value = target * 100;
+    updateProgress();
     if (!ready) showScene(Math.min(3, Math.floor(target * 4 + .003)));
     queue();
   }, { passive: true });

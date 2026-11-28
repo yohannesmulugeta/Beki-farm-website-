@@ -40,3 +40,11 @@ An optional WebKit check reports whether its compatible browser is installed. Th
 See [desktop and mobile storyboard screenshots](docs/cinematic-review.jpg). The existing deployment workflow copies the complete `assets/` directory, including both videos and their supporting CSS, JavaScript, and poster.
 
 The homepage opens with transparent navigation over the film and fades to a white header when the cinematic scroll sequence finishes. The existing Beki Farm rooster mark is used in each main navigation, with a circular CSS mask removing the exterior white square without changing the emblem. Media disclosure and preliminary review information remain on the credits page; noindex is retained.
+
+## Editorial interface refinements
+
+Headings, images, navigation and actions share a responsive content grid. Primary buttons use harvest gold; secondary actions use an outline. Product headings link to their relevant category or grower program, and the contact panel uses a deep green background. The homepage introduction and company journey use balanced text and photography, with less unused space.
+
+The cinematic controls show a synchronized `01 / 04` chapter counter, one progress bar, and four 44-pixel scene targets with labels on hover or keyboard focus. The scroll cue fades after the visitor starts scrolling. Only the final chapter reveals the product and grower buttons; their space remains reserved to keep the text position stable. Static modes expose both actions immediately. The visible skip link is hidden until keyboard focus.
+
+The five grower stages are semantic ordered lists: a connected horizontal sequence on desktop and a numbered vertical sequence on smaller screens. Run `python tests/check_refinements.py` to verify chapter counters, CTA timing, clear space around text and controls, the header transition, and process layouts at all six widths.
