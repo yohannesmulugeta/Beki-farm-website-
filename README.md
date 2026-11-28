@@ -39,4 +39,4 @@ An optional WebKit check reports whether its compatible browser is installed. Th
 
 See [desktop and mobile storyboard screenshots](docs/cinematic-review.jpg). The existing deployment workflow copies the complete `assets/` directory, including both videos and their supporting CSS, JavaScript, and poster.
 
-The homepage opens with transparent navigation over the film and changes to a white header after scrolling. The supplied white-background Beki Farm rooster mark is used in each main navigation. Media disclosure and preliminary review information remain on the credits page; noindex is retained.
+The homepage opens with transparent navigation over the film and fades to a white header when the cinematic scroll sequence finishes. The existing Beki Farm rooster mark is used in each main navigation, with a circular CSS mask removing the exterior white square without changing the emblem. Media disclosure and preliminary review information remain on the credits page; noindex is retained.

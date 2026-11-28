@@ -158,8 +158,8 @@ body{font-size:17px;line-height:1.65}header{transition:box-shadow .35s var(--eas
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-ready .reveal{opacity:1;transform:none}.btn:hover{transform:none}.photo-card:hover img,.story-photo:hover img{scale:1}}
 
 /* The supplied white-background brand mark stays clear over film and paper. */
-header .brand{display:block;background:#fff;padding:5px;line-height:0}
-header .brand img{width:66px;height:66px;object-fit:contain}
+header .brand{display:block;background:transparent;padding:0;line-height:0}
+header .brand img{width:66px;height:66px;object-fit:contain;clip-path:ellipse(43.5% 44% at 50% 50.8%)}
 header nav{padding-block:10px}
 .footer-credits{font-size:13px;margin-top:24px;margin-bottom:0}
 .cinematic-home header{position:fixed;inset:0 0 auto;background:transparent;border-bottom-color:transparent;box-shadow:none;transition:background .25s ease,box-shadow .25s ease}
@@ -167,11 +167,11 @@ header nav{padding-block:10px}
 .cinematic-home header .links>a:not(.btn):after{background:currentColor}
 .cinematic-home header .links>.btn{background:transparent;color:#fff;border:1px solid #ffffff90}
 .cinematic-home header .links>.btn:hover{background:#fff;color:#163b27}
-.cinematic-home header.is-scrolled{background:#fff;box-shadow:0 4px 24px #102b1c12;border-bottom-color:var(--line)}
-.cinematic-home header.is-scrolled .links>a:not(.btn){color:var(--dark)}
-.cinematic-home header.is-scrolled .links>.btn{background:var(--green);border-color:var(--green);color:#fff}
+.cinematic-home header.is-past-hero{background:#fff;box-shadow:0 4px 24px #102b1c12;border-bottom-color:var(--line)}
+.cinematic-home header.is-past-hero .links>a:not(.btn){color:var(--dark)}
+.cinematic-home header.is-past-hero .links>.btn{background:var(--green);border-color:var(--green);color:#fff}
 .cinematic-home .menu{background:transparent;border-color:#ffffff90;color:#fff}
-.cinematic-home header.is-scrolled .menu{background:#fff;border-color:var(--green);color:var(--dark)}
+.cinematic-home header.is-past-hero .menu{background:#fff;border-color:var(--green);color:var(--dark)}
 @media(max-width:850px){
  .cinematic-home header .links.open{background:#fff;animation:none}
  .cinematic-home header .links.open>a:not(.btn){color:var(--dark)}
