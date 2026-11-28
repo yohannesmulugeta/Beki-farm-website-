@@ -34,7 +34,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def state(page):
  return page.evaluate('''() => {
-  const s=document.querySelector('.cinematic'),v=s.querySelector('video'),h=document.querySelector('header').offsetHeight;
+  const s=document.querySelector('.cinematic'),v=s.querySelector('video'),h=parseFloat(getComputedStyle(s).getPropertyValue('--cinematic-header'))||0;
   return {mode:s.dataset.mode,scene:s.dataset.scene,time:v.currentTime,duration:v.duration,paused:v.paused,
    start:s.getBoundingClientRect().top+scrollY-h,range:s.offsetHeight-s.querySelector('.cinematic-viewport').offsetHeight,
    overflow:document.documentElement.scrollWidth>innerWidth,progress:s.querySelector('progress').value,

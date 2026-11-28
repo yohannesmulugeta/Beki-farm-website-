@@ -20,7 +20,7 @@
   let mediaURL = '', request = null, loadSerial = 0;
 
   function measure() {
-    const headerHeight = header ? header.offsetHeight : 0;
+    const headerHeight = document.body.classList.contains('cinematic-home') ? 0 : (header ? header.offsetHeight : 0);
     section.style.setProperty('--cinematic-header', `${headerHeight}px`);
     start = section.getBoundingClientRect().top + scrollY - headerHeight;
     range = Math.max(1, section.offsetHeight - viewport.offsetHeight);

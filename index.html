@@ -5,15 +5,14 @@
 <meta name="description" content="Beki Farm connects Ethiopian poultry growers with training, resources and market opportunities, from farm to table.">
 <meta name="robots" content="noindex,nofollow">
 <title>Beki Farm | Farm to Table — Website Preview</title>
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/cinematic.css">
+<link rel="stylesheet" href="assets/site.css?v=20261129">
+<link rel="stylesheet" href="assets/cinematic.css?v=20261129">
 <link rel="icon" href="data:,">
-<noscript><style>.menu{display:none}header{position:relative}header nav{flex-wrap:wrap}.links{display:flex;position:static;width:100%;flex-flow:row wrap;padding:12px 0;gap:18px;background:#fff;border:0}.links .btn{padding:6px 12px}</style></noscript>
+<noscript><style>.menu{display:none}.cinematic-home header{position:relative;background:#fff}.cinematic-home header .links a{color:var(--dark)}.cinematic-home header .links>.btn{background:var(--green);color:#fff}header nav{flex-wrap:wrap}.links{display:flex;position:static;width:100%;flex-flow:row wrap;padding:12px 0;gap:18px;background:#fff;border:0}.links .btn{padding:6px 12px}</style></noscript>
 </head>
-<body>
-<div class="notice">Website concept • preliminary content for client review</div>
+<body class="cinematic-home">
 <header>
-<nav aria-label="Main navigation"><a class="brand" href="index.html">BEKI FARM<small>FARM TO TABLE</small></a><button type="button" class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/images/beki-farm-logo.webp" alt="Beki Farm — Farm to Table" width="240" height="240"></a><button type="button" class="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <div class="links" id="links"><a href="about.html">About</a><a href="products.html">Products</a><a href="growers.html">Growers</a><a href="impact.html">Impact</a><a href="contact.html" class="btn">Contact us</a>
 </div>
 </nav>
@@ -73,7 +72,6 @@
         </div>
       </div>
     </div>
-    <p class="cinematic-credit">AI-generated illustrative film · <a href="photo-credits.html">Media credits</a></p>
     <div class="cinematic-exit" aria-hidden="true"></div>
   </div>
 </section>
@@ -187,8 +185,8 @@
 <div><a href="impact.html">Our impact</a><br><a href="contact.html">Contact</a>
 </div>
 </div>
-<p>Website concept for client review • Official brand assets pending. <a href="photo-credits.html">Image credits</a></p>
-</footer>
+
+<p class="footer-credits"><a href="photo-credits.html">Media credits</a></p></footer>
 <script>
 const b=document.querySelector('.menu'),n=document.querySelector('.links');
 function closeMenu(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}
@@ -197,6 +195,6 @@ n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){closeMenu();b.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMenu()});
 </script>
-<script src="assets/cinematic.js?v=20261128-3" defer></script>
+<script src="assets/cinematic.js?v=20261129" defer></script>
 <script src="assets/motion.js" defer></script>
 </body></html>

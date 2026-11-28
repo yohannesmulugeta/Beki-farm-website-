@@ -8,7 +8,7 @@ Static corporate website, deployed from `main` to GitHub Pages by `.github/workf
 
 The selected MP4 is fetched once as a browser Blob before motion starts. All seeks then use buffered local bytes, avoiding network byte-range latency during scrolling. The object URL is released when the static fallback is activated. The film adds at most 7.79 MB of compressed media on desktop or 3.36 MB on mobile, excluding the browser's decoder buffers.
 
-The hero occupies 400svh on desktop, 320svh on tablets, and 270svh on phones. Its viewport pins below the existing navigation, then releases into the original homepage content. The four scenes cover 0–25%, 25–50%, 50–75%, and 75–100% of the scroll range. The narrow-screen crop follows the farmer, then the close-up hen.
+The hero occupies 400svh on desktop, 320svh on tablets, and 270svh on phones. Its viewport pins behind the homepage navigation, then releases into the original homepage content. The four scenes cover 0–25%, 25–50%, 50–75%, and 75–100% of the scroll range. The narrow-screen crop follows the farmer, then the close-up hen.
 
 Visitors can skip the introduction or jump between scenes using the four keyboard-accessible markers. Static presentation keeps the headline, story summary, product and grower links available with JavaScript disabled, reduced motion, data saving, very slow connections, short landscape screens, media errors, slow loading, or unsupported seeking.
 
@@ -38,3 +38,5 @@ The local Chromium suite passed 54 forward/reverse checks and 42 page/viewport r
 An optional WebKit check reports whether its compatible browser is installed. The available WebKit binary and installed driver use different protocol versions, so Safari-engine and physical iPhone/Android testing could not be completed in this environment. Do not treat Chromium mobile emulation as physical device certification.
 
 See [desktop and mobile storyboard screenshots](docs/cinematic-review.jpg). The existing deployment workflow copies the complete `assets/` directory, including both videos and their supporting CSS, JavaScript, and poster.
+
+The homepage opens with transparent navigation over the film and changes to a white header after scrolling. The supplied white-background Beki Farm rooster mark is used in each main navigation. Media disclosure and preliminary review information remain on the credits page; noindex is retained.
