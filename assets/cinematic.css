@@ -80,5 +80,7 @@ body:has(.cinematic) .photo-card:hover img,body:has(.cinematic) .story-photo:hov
 .cinematic-home .cinematic{--cinematic-header:0px}
 .cinematic-home .cinematic-viewport{height:100svh}
 .cinematic-home .cinematic-skip{top:108px}
+.cinematic-home .cinematic-skip:not(:focus){width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cinematic-home .cinematic-skip:focus{padding:10px 14px;background:#163b27;outline:2px solid #f3c343;outline-offset:4px}
 .cinematic-home .cinematic-shade:after{content:"";position:absolute;inset:0 0 auto;height:200px;background:linear-gradient(rgba(8,27,16,.58),transparent);pointer-events:none}
 @media(max-width:600px){.cinematic-home .cinematic-skip{top:88px}.cinematic-home .cinematic-copy,.cinematic-home .cinematic.is-enhanced[data-scene="4"] .cinematic-copy{top:23%}}
