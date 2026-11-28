@@ -25,6 +25,7 @@
     range = Math.max(1, section.offsetHeight - viewport.offsetHeight);
     target = clamp((scrollY - start) / range);
     progress.value = target * 100;
+    if (enabled && !ready) showScene(Math.min(3, Math.floor(target * 4 + .003)));
     queue();
   }
 
@@ -92,7 +93,7 @@
       try { video.currentTime = wantedTime; }
       catch { fallback('unsupported-seeking'); return; }
       clearTimeout(seekTimer);
-      seekTimer = setTimeout(() => { if (enabled && seeking) fallback('slow-seeking'); }, 1800);
+      seekTimer = setTimeout(() => { if (enabled && seeking) fallback('slow-seeking'); }, 4500);
     }
     // Wait for the decoder instead of repeatedly interrupting an unfinished seek.
     if (!seeking && position !== target) queue();
@@ -135,13 +136,15 @@
     video.preload = 'auto';
     video.src = matchMedia('(max-width: 600px)').matches ? video.dataset.mobileSrc : video.dataset.src;
     video.load();
-    loadTimer = setTimeout(() => { if (!ready) fallback('loading-timeout'); }, 6500);
+    // A cold CDN connection may need longer; the poster, story and links stay usable.
+    loadTimer = setTimeout(() => { if (!ready) fallback('loading-timeout'); }, 20000);
   }
 
   addEventListener('scroll', () => {
     if (!enabled) return;
     target = clamp((scrollY - start) / range);
     progress.value = target * 100;
+    if (!ready) showScene(Math.min(3, Math.floor(target * 4 + .003)));
     queue();
   }, { passive: true });
   addEventListener('resize', measure, { passive: true });
