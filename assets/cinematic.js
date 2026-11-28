@@ -17,6 +17,7 @@
   let start = 0, range = 1, target = 0, position = 0, endTime = 0;
   let raf = 0, lastFrame = 0, activeScene = -1, seekTimer = 0, loadTimer = 0;
   let enabled = false, ready = false, inView = true, seeking = false;
+  let mediaURL = '', request = null, loadSerial = 0;
 
   function measure() {
     const headerHeight = header ? header.offsetHeight : 0;
@@ -49,11 +50,14 @@
     const oldScroll = scrollY;
     const wasEnabled = enabled;
     enabled = ready = seeking = false;
+    loadSerial++;
+    request?.abort(); request = null;
     cancelAnimationFrame(raf); raf = 0;
     clearTimeout(seekTimer); clearTimeout(loadTimer);
     video.pause();
     video.removeAttribute('src');
     video.load();
+    if (mediaURL) { URL.revokeObjectURL(mediaURL); mediaURL = ''; }
     section.classList.remove('is-enhanced', 'video-ready');
     section.style.removeProperty('--cinematic-focus');
     section.querySelector('.cinematic-skip').textContent = 'Continue to our story';
@@ -134,8 +138,23 @@
     measure();
     video.muted = true;
     video.preload = 'auto';
-    video.src = matchMedia('(max-width: 600px)').matches ? video.dataset.mobileSrc : video.dataset.src;
-    video.load();
+    const source = matchMedia('(max-width: 600px)').matches ? video.dataset.mobileSrc : video.dataset.src;
+    const serial = ++loadSerial;
+    request = new AbortController();
+    // Buffer the selected short film once. Seeking then uses local bytes rather
+    // than interrupting playback with repeated CDN byte-range round trips.
+    fetch(source, { signal: request.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Media response unavailable');
+        return response.blob();
+      })
+      .then(blob => {
+        if (!enabled || serial !== loadSerial) return;
+        mediaURL = URL.createObjectURL(blob);
+        video.src = mediaURL;
+        video.load();
+      })
+      .catch(() => { if (enabled && serial === loadSerial) fallback('video-error'); });
     // A cold CDN connection may need longer; the poster, story and links stay usable.
     loadTimer = setTimeout(() => { if (!ready) fallback('loading-timeout'); }, 20000);
   }

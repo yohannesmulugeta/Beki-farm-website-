@@ -6,6 +6,8 @@ Static corporate website, deployed from `main` to GitHub Pages by `.github/workf
 
 `assets/cinematic.js` uses native scroll events, `requestAnimationFrame`, and paused H.264 video seeking. It never calls `play()`. A single seek finishes before another is requested. Animation work stops when settled, outside the section, or in a hidden tab.
 
+The selected MP4 is fetched once as a browser Blob before motion starts. All seeks then use buffered local bytes, avoiding network byte-range latency during scrolling. The object URL is released when the static fallback is activated. The film adds at most 7.79 MB of compressed media on desktop or 3.36 MB on mobile, excluding the browser's decoder buffers.
+
 The hero occupies 400svh on desktop, 320svh on tablets, and 270svh on phones. Its viewport pins below the existing navigation, then releases into the original homepage content. The four scenes cover 0–25%, 25–50%, 50–75%, and 75–100% of the scroll range. The narrow-screen crop follows the farmer, then the close-up hen.
 
 Visitors can skip the introduction or jump between scenes using the four keyboard-accessible markers. Static presentation keeps the headline, story summary, product and grower links available with JavaScript disabled, reduced motion, data saving, very slow connections, short landscape screens, media errors, slow loading, or unsupported seeking.

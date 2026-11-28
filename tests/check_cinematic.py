@@ -62,7 +62,8 @@ def run():
   browser=p.chromium.launch(headless=True)
   for width,height in [(375,812),(390,844),(768,1024),(1024,768),(1440,900),(1920,1080)]:
    context=browser.new_context(viewport={'width':width,'height':height},is_mobile=width<600,has_touch=width<1024)
-   page=context.new_page();errors=[]
+   page=context.new_page();errors=[];media=[]
+   page.on('request',lambda r:media.append(r.url) if '.mp4' in r.url else None)
    page.on('pageerror',lambda e:errors.append(str(e)))
    page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
    page.add_init_script('''window.__rafCount=0;window.__playCalls=0;
@@ -72,7 +73,8 @@ def run():
    page.wait_for_function('document.querySelector(".cinematic").dataset.mode==="scroll"',timeout=12000)
    s=state(page);assert s['h1s']==1 and s['noindex']=='noindex,nofollow'
    assert s['range']>height and not s['overflow']
-   assert ('mobile.mp4' in s['src'])==(width<=600)
+   assert len(media)==1 and ('mobile.mp4' in media[0])==(width<=600),media
+   assert s['src'].startswith('blob:'),s
    for fraction in [0,.25,.5,.75,1]:
     s=go(page,fraction)
     assert s['paused'] and s['plays']==0 and not s['overflow'],s
